@@ -40,6 +40,11 @@ html.ios-app textarea {
   font-family: inherit;
 }
 
+html.ios-app button {
+  -webkit-appearance: none;
+  appearance: none;
+}
+
 html.ios-app a {
   color: var(--ios-blue);
 }
@@ -566,6 +571,9 @@ html.ios-app .primary {
   min-height: 44px;
   border-radius: 12px;
   padding: 10px 18px;
+  background: var(--ios-blue);
+  color: #ffffff;
+  -webkit-text-fill-color: #ffffff;
   font-size: 17px;
   font-weight: 600;
 }
@@ -575,9 +583,15 @@ html.ios-app form.panel .actions .primary {
   width: 100%;
 }
 
-html.ios-app .quiet {
+html.ios-app .quiet,
+html.ios-app .actions button.quiet {
+  min-height: 44px;
+  padding: 10px 0;
+  background: transparent;
   color: var(--ios-blue);
+  -webkit-text-fill-color: var(--ios-blue);
   font-size: 17px;
+  font-weight: 400;
 }
 
 html.ios-app .spinner {
