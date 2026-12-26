@@ -85,6 +85,9 @@ export default function HomePage() {
         <input
           className="search"
           value={query}
+          placeholder="Search"
+          aria-label="Search"
+          enterKeyHint="search"
           onChange={(event) => {
             setNotice("");
             setQuery(event.target.value);

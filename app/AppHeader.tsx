@@ -40,7 +40,18 @@ function SearchIcon() {
   );
 }
 
-function ReaderSearch() {
+function ChevronIcon() {
+  return (
+    <svg viewBox="0 0 12 20" width="12" height="20" aria-hidden="true">
+      <path
+        fill="currentColor"
+        d="M10.2 1.2 2.1 10l8.1 8.8-1.5 1.4L0 10 8.7-.2z"
+      />
+    </svg>
+  );
+}
+
+function ReaderSearch({ native = false }: { native?: boolean }) {
   const router = useRouter();
   const [query, setQuery] = useState("");
   const [hits, setHits] = useState<Hit[]>([]);
@@ -79,14 +90,15 @@ function ReaderSearch() {
   }
 
   return (
-    <div className="reader-search">
+    <div className={native ? "reader-search ios-search" : "reader-search"}>
       <SearchIcon />
       <input
-        className="reader-search-input"
+        className={native ? undefined : "reader-search-input"}
         value={query}
         placeholder="Search"
         aria-label="Search"
         autoComplete="off"
+        enterKeyHint="search"
         onChange={(event) => setQuery(event.target.value)}
         onKeyDown={(event) => {
           if (event.key === "ArrowDown" && hits.length) {
@@ -123,15 +135,24 @@ function ReaderSearch() {
   );
 }
 
+function useIosApp() {
+  return typeof document !== "undefined" && document.documentElement.classList.contains("ios-app");
+}
+
 export function AppHeader({
   mode,
   readerSearch = false,
   breadcrumbs,
+  title,
+  onBack,
 }: {
   mode: "reader" | "parent";
   readerSearch?: boolean;
   breadcrumbs?: ReactNode;
+  title?: string;
+  onBack?: () => void;
 }) {
+  const iosApp = useIosApp();
   const [scrolled, setScrolled] = useState(false);
 
   useEffect(() => {
@@ -152,6 +173,46 @@ export function AppHeader({
     resetTrail();
     window.dispatchEvent(new Event("nestpedia-clear-search"));
     if (mode === "parent") void leaveParent();
+  }
+
+  if (iosApp) {
+    const largeTitle = mode === "reader" && !readerSearch;
+    const barTitle = mode === "parent" ? "Parent" : readerSearch ? title || "Julupedia" : scrolled ? "Julupedia" : "";
+    return (
+      <header
+        className={`ios-nav${scrolled ? " is-scrolled" : ""}${barTitle ? " has-bar-title" : ""}`}
+      >
+        <div className="ios-nav-bar">
+          <div className="ios-nav-leading">
+            {mode === "parent" ? (
+              <Link className="ios-back" href="/" onClick={() => void leaveParent()}>
+                <ChevronIcon />
+                Reader
+              </Link>
+            ) : onBack ? (
+              <button type="button" className="ios-back" onClick={onBack}>
+                <ChevronIcon />
+                Search
+              </button>
+            ) : null}
+          </div>
+          <div className="ios-nav-title">{barTitle}</div>
+          <div className="ios-nav-trailing">
+            {mode === "reader" ? (
+              <Link className="ios-bar-button" href="/parent" aria-label="Parent">
+                Parent
+              </Link>
+            ) : null}
+          </div>
+        </div>
+        {largeTitle ? <h1 className="ios-large-title">Julupedia</h1> : null}
+        {mode === "reader" && readerSearch ? (
+          <div className="ios-search-row">
+            <ReaderSearch native />
+          </div>
+        ) : null}
+      </header>
+    );
   }
 
   const showHeaderCrumbs = Boolean(scrolled && breadcrumbs);

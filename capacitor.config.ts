@@ -5,7 +5,7 @@ const config: CapacitorConfig = {
   appName: "Julupedia",
   webDir: "ipad/dist",
   ios: {
-    contentInset: "automatic",
+    contentInset: "never",
     limitsNavigationsToAppBoundDomains: false,
   },
   server: {

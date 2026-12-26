@@ -300,7 +300,13 @@ function Reader() {
   if (!article) {
     return (
       <>
-        <AppHeader mode="reader" readerSearch breadcrumbs={notice ? crumbs : undefined} />
+        <AppHeader
+          mode="reader"
+          readerSearch
+          breadcrumbs={notice ? crumbs : undefined}
+          title="Julupedia"
+          onBack={goBack}
+        />
         <main className="shell">
           {notice ? (
             <div className="panel">
@@ -342,7 +348,13 @@ function Reader() {
 
   return (
     <>
-      <AppHeader mode="reader" readerSearch breadcrumbs={crumbs} />
+      <AppHeader
+        mode="reader"
+        readerSearch
+        breadcrumbs={crumbs}
+        title={article.title}
+        onBack={goBack}
+      />
       <main className="shell article">
         <div className="top">
           <button type="button" className="back-button" onClick={goBack}>
