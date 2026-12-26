@@ -163,7 +163,7 @@ export function AppHeader({
       <div className="site-header-inner">
         <div className="brand-row">
           <Link className="brand" href="/" onClick={openReaderHome}>
-            Nestpedia
+            Julupedia
           </Link>
           {mode === "parent" ? <span className="mode-label">Parent view</span> : null}
         </div>

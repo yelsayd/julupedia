@@ -2,7 +2,7 @@ import type { CapacitorConfig } from "@capacitor/cli";
 
 const config: CapacitorConfig = {
   appId: "family.nestpedia.reader",
-  appName: "Nestpedia",
+  appName: "Julupedia",
   webDir: "ipad/dist",
   ios: {
     contentInset: "automatic",

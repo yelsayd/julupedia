@@ -1,4 +1,4 @@
-# Nestpedia
+# Julupedia
 
 A family reader for Wikipedia. Search and article reading use English Wikipedia. If no switch is on and the custom rules box is empty, an article opens without an AI check. If any switch is on, or custom rules are not empty, the title and lead of the pinned revision are checked before the article is shown. A failing or unsure core blocks the whole article. A passing core shows the later sections as well.
 
@@ -36,6 +36,6 @@ npm install
 npm run prepare:ios
 ```
 
-On a Mac, open `ios/App/App.xcodeproj` in Xcode, sign the Nestpedia target, and install it on the iPad. This repository can build the web bundle and generate the iOS project on Linux. The Xcode compile and iPad install still need a Mac and the iPad.
+On a Mac, open `ios/App/App.xcodeproj` in Xcode, sign the Julupedia target, and install it on the iPad. This repository can build the web bundle and generate the iOS project on Linux. The Xcode compile and iPad install still need a Mac and the iPad.
 
-On the iPad, open Parent, choose a PIN, unlock, and paste the Gemini key. To reset a forgotten PIN, delete Nestpedia and install it again. Then choose a new PIN and paste the Gemini key again. A leftover key from the previous install is discarded. It is not shown, and it does not unlock the parent page.
+On the iPad, open Parent, choose a PIN, unlock, and paste the Gemini key. To reset a forgotten PIN, delete Julupedia and install it again. Then choose a new PIN and paste the Gemini key again. A leftover key from the previous install is discarded. It is not shown, and it does not unlock the parent page.
