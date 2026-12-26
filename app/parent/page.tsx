@@ -173,7 +173,8 @@ export default function ParentPage() {
       <AppHeader mode="parent" />
       <main className={unlocked && state ? "parent-layout" : "shell"}>
 
-      {pinSet === null ? <p className="note">Loading</p> : null}
+      {pinSet === null && !error ? <p className="note">Loading</p> : null}
+      {pinSet === null && error ? <p className="error">{error}</p> : null}
 
       {pinSet !== null && !unlocked ? (
         <form

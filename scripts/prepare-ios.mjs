@@ -13,6 +13,15 @@ if (!existsSync(pluginSrc) || !existsSync(pbx)) {
 
 await copyFile(pluginSrc, pluginDest);
 
+const capConfigPath = resolve("ios/App/App/capacitor.config.json");
+if (existsSync(capConfigPath)) {
+  const capConfig = JSON.parse(await readFile(capConfigPath, "utf8"));
+  const classes = Array.isArray(capConfig.packageClassList) ? capConfig.packageClassList : [];
+  if (!classes.includes("NestpediaPlugin")) classes.push("NestpediaPlugin");
+  capConfig.packageClassList = classes;
+  await writeFile(capConfigPath, `${JSON.stringify(capConfig, null, "\t")}\n`);
+}
+
 let project = await readFile(pbx, "utf8");
 if (!project.includes("NestpediaPlugin.swift")) {
   const fileRef = "A1B2C3D41E2F3A4B5C6D7E8F";
